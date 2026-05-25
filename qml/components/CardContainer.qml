@@ -1,8 +1,7 @@
 // CardContainer.qml
 // 企业级通用阴影圆角卡片容器组件
-pragma ComponentBehavior: Bound
 
-import QtQuick
+import QtQuick 2.15
 
 Rectangle {
     id: root

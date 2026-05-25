@@ -1,9 +1,8 @@
 // MainLayout.qml
 // 通用主布局：左右两栏，对外暴露三个插槽属性
-pragma ComponentBehavior: Bound
 
-import QtQuick
-import QtQuick.Layouts
+import QtQuick 2.15
+import QtQuick.Layouts 1.15
 import "../components"
 
 Item {
@@ -23,6 +22,8 @@ Item {
     property url clockSlot:   ""
     property url buttonSlot:  ""
     property url backgroundImage: ""   // 可选背景图，空时使用 bgColor
+    /// 供 HomePage 连接「用户」等按钮信号（避免 Loader 内子项难以从外部访问）
+    property alias buttonLoaderItem: buttonLoader
 
     // ── 背景 ──────────────────────────────────────────────
     Rectangle {
@@ -74,7 +75,7 @@ Item {
             // ── 时间 / 日期卡片 ──────────────────────────
             CardContainer {
                 Layout.fillWidth:       true
-                Layout.preferredHeight: 140
+                Layout.preferredHeight: 172
                 cardRadius:             root.cardRadius
                 cardColor:              root.cardColor
 
@@ -92,6 +93,7 @@ Item {
                 cardColor:         root.cardColor
 
                 Loader {
+                    id: buttonLoader
                     anchors.fill: parent
                     source: root.buttonSlot
                 }
